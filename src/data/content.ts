@@ -28,6 +28,14 @@ export interface PathwayStep {
   icon: IconName;
 }
 
+export interface HeroSlide {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface ProgrammeItem {
   id: string;
   title: string;
@@ -75,15 +83,19 @@ export const siteMeta = {
 /*
  * Named photo slots so you can assign distinct photos from public/outreach_pictures/
  * to each major section as you add more images.
+ * Add more entries to `heroSlides` anytime to automatically enable the hero slideshow + dots.
  */
-export const outreachMediaSlots = {
-  heroSpotlight: {
-    src: "/outreach_pictures/5783080611626028439_121.jpg", // TODO: swap when dedicated hero photo is added
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "outreach-classroom-1",
+    src: "/outreach_pictures/5783080611626028439_121.jpg",
     width: 1280,
     height: 960,
-    alt: "SNA Guides Foundation mentors and students smiling together in a classroom outreach session.",
-    badge: "Classroom Outreach · Ghana",
+    alt: "SNA Guides Foundation mentors and smiling students together during a classroom career outreach session.",
   },
+];
+
+export const outreachMediaSlots = {
   ctaBackdrop: {
     src: "/outreach_pictures/5783080611626028439_121.jpg", // TODO: swap when additional outreach photos are added
     width: 1280,
@@ -114,26 +126,28 @@ export const navigationContent: {
 };
 
 export const heroContent = {
-  eyebrow: "A Practical Pathway for JHS 1 – SHS Students in Ghana",
+  eyebrow: "Ghana's JHS 1 – SHS Career & STEM Pathway",
   headlineLead: "Where are you",
   headlineAccent: "headed?",
   subheadline:
-    "Consistent support over three years — not one-off workshops. We help students strengthen core academics, gain practical STEM & Green School skills, discover their strengths through real work, and transition confidently to SHS.",
+    "Consistent support over three years — not one-off workshops. Helping students strengthen academics, gain practical STEM & Green School skills, and transition confidently to SHS.",
   primaryCta: {
-    label: siteMeta.primaryCtaLabel,
-    href: "#get-started",
+    label: "Explore our work",
+    href: "#our-work",
   },
   secondaryCta: {
-    label: "Explore the 6 core areas",
+    label: "View programmes",
     href: "#programmes",
+  },
+  tertiaryCta: {
+    label: "Become a volunteer",
+    href: "#volunteer",
   },
   audiences: [
     "Students (JHS 1 – SHS)",
     "Parents & Guardians",
     "Schools, Mentors & Sponsors",
   ],
-  visualAriaLabel:
-    "Animated pathway network connecting student curiosity, skills, mentorship, and future opportunities",
 };
 
 export const howItWorksContent = {

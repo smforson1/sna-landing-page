@@ -51,3 +51,10 @@ src/
 - **Copy & links:** Edit [src/data/content.ts](src/data/content.ts). Search for `TODO` to replace placeholder email, social links, or location details.
 - **Outreach photos:** Drop images into `public/outreach_pictures/` and add entries to `ourWorkContent.photos` or update `outreachMediaSlots` in [src/data/content.ts](src/data/content.ts).
 - **Volunteer form endpoint:** Replace the `TODO` in [src/components/sections/VolunteerPage.tsx](src/components/sections/VolunteerPage.tsx) to post submissions to your backend or form service.
+
+## Deployment (Vercel)
+
+This repository includes [vercel.json](vercel.json) preconfigured for Vite (`npm run build` -> `dist`).
+
+- **GitHub auto-deploy:** Import `smforson1/sna-landing-page` in [vercel.com/new](https://vercel.com/new) — every push to `main` automatically deploys to production.
+- **CLI deploy:** Run `vercel --prod` after signing in with `vercel login`.

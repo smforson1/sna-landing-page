@@ -63,8 +63,6 @@ export default function App() {
           <>
             <Hero />
 
-            <WaveDivider topColor="#F4F7FB" bottomColor="#FFFFFF" />
-
             <div ref={journeyRef} className="journey-shell">
               <PathLine containerRef={journeyRef} />
               <HowItWorks />
