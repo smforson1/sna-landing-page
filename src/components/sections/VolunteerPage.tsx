@@ -114,9 +114,15 @@ function buildMailtoHref(data: VolunteerFormData): string {
   return `mailto:${siteMeta.contactEmailPlaceholder}?subject=${subject}&body=${body}`;
 }
 
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT as
+  | string
+  | undefined;
+
 export default function VolunteerPage() {
   const [formData, setFormData] = useState<VolunteerFormData>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<VolunteerFormData | null>(
     null,
   );
@@ -133,9 +139,12 @@ export default function VolunteerPage() {
         return next;
       });
     }
+    if (submitError) {
+      setSubmitError(null);
+    }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validateForm(formData);
 
@@ -149,14 +158,58 @@ export default function VolunteerPage() {
       return;
     }
 
-    // TODO: wire POST endpoint (e.g. Formspree, Supabase, or foundation API)
     setErrors({});
-    setSubmittedData(formData);
+    setSubmitError(null);
+
+    if (!FORMSPREE_ENDPOINT) {
+      // Fallback when VITE_FORMSPREE_ENDPOINT is not configured yet
+      setSubmittedData(formData);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          city: formData.city,
+          background: formData.background,
+          organization: formData.organization || "N/A",
+          role: formData.role,
+          skills: formData.skills,
+          commitment: formData.commitment,
+          mode: formData.mode,
+          motivation: formData.motivation,
+          safeguardingAgreed: formData.safeguardingAgreed ? "Yes" : "No",
+          continuityAgreed: formData.continuityAgreed ? "Yes" : "No",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Submission failed (${response.status})`);
+      }
+
+      setSubmittedData(formData);
+    } catch {
+      setSubmitError(
+        "Could not send your application right now. Please try again, or use the email app link below.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setFormData(INITIAL_FORM);
     setErrors({});
+    setSubmitError(null);
     setSubmittedData(null);
   };
 
@@ -666,9 +719,21 @@ export default function VolunteerPage() {
                   </div>
                 </div>
 
+                {submitError && (
+                  <p className="form-error" role="alert">
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="volunteer-form__actions">
-                  <Button type="submit" variant="primary">
-                    {volunteerContent.form.submitLabel}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting
+                      ? "Submitting..."
+                      : volunteerContent.form.submitLabel}
                   </Button>
                 </div>
               </form>
